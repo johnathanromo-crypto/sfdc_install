@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capchase for Salesforce — Installation Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f7fa;color:#1a2332;line-height:1.7}
+header{background:linear-gradient(135deg,#0a2540 0%,#1a4480 100%);color:white;padding:48px 40px;text-align:center}
+.badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 16px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+header h1{font-size:36px;font-weight:700;margin-bottom:12px}
+header p{font-size:16px;opacity:.85;max-width:600px;margin:0 auto}
+.toc{background:white;border-bottom:1px solid #e8ecf0;padding:16px 40px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.toc a{color:#0a2540;text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;border:1px solid #d0d9e4;transition:all .2s}
+.toc a:hover{background:#0a2540;color:white;border-color:#0a2540}
+.container{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.section{background:white;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:32px;overflow:hidden}
+.section-header{display:flex;align-items:center;gap:16px;padding:24px 28px;border-bottom:1px solid #f0f3f7}
+.section-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.icon-blue{background:#e8f0fe}.icon-green{background:#e6f4ea}.icon-orange{background:#fef3e2}.icon-purple{background:#f0ebff}.icon-teal{background:#e0f7f4}
+.section-header h2{font-size:20px;font-weight:700;color:#0a2540}
+.section-header p{font-size:13px;color:#6b7a8d;margin-top:2px}
+.section-body{padding:28px}
+p{margin-bottom:14px;color:#3a4a5c;font-size:15px}
+h3{font-size:16px;font-weight:700;color:#0a2540;margin:28px 0 12px;padding-bottom:6px;border-bottom:2px solid #e8ecf0}
+h3:first-child{margin-top:0}
+.step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #f5f7fa}
+.step:last-child{border-bottom:none}
+.step-num{width:28px;height:28px;background:#0a2540;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:2px}
+.step-content{flex:1}
+.step-content p{margin-bottom:6px}
+.step-content a{color:#0066cc;text-decoration:none;word-break:break-all}
+ul,ol{padding-left:20px;margin-bottom:14px}
+li{margin-bottom:6px;color:#3a4a5c;font-size:15px}
+.callout{border-radius:8px;padding:14px 18px;margin:16px 0;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.callout-icon{font-size:18px;flex-shrink:0}
+.callout-info{background:#e8f4fe;border-left:3px solid #0077cc}
+.callout-warn{background:#fff8e1;border-left:3px solid #f59f00}
+code{background:#f0f3f7;border:1px solid #e0e5eb;border-radius:4px;padding:2px 7px;font-family:'SF Mono','Fira Code',monospace;font-size:13px;color:#c7254e}
+.code-block{background:#1a2332;color:#7ec8a4;border-radius:8px;padding:16px 20px;font-family:'SF Mono','Fira Code',monospace;font-size:13px;margin:12px 0;word-break:break-all}
+.tag{display:inline-block;border-radius:4px;padding:2px 10px;font-size:12px;font-weight:600}
+.tag-prod{background:#e6f4ea;color:#2d8a4e}.tag-sandbox{background:#fff3cd;color:#856404}
+.option-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}
+.option-card{border:1px solid #e0e5eb;border-radius:8px;padding:14px;font-size:13px}
+.option-card strong{display:block;margin-bottom:4px;color:#0a2540;font-size:14px}
+.option-card p{font-size:13px;margin:0;color:#6b7a8d}
+.path{background:#f5f7fa;border:1px solid #e0e5eb;border-radius:6px;padding:10px 14px;font-family:'SF Mono','Fira Code',monospace;font-size:13px;color:#1a2332;margin:8px 0}
+.status-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0}
+.status-card{border-radius:8px;padding:14px;font-size:13px}
+.status-approved{background:#e6f4ea;border:1px solid #9ed4af}
+.status-pending{background:#fff8e1;border:1px solid #ffd166}
+.status-rejected{background:#fde8e8;border:1px solid #f2a8a8}
+.status-card strong{display:block;margin-bottom:4px;font-size:14px}
+.status-card p{margin:0}
+footer{text-align:center;padding:32px;color:#8895a7;font-size:13px;border-top:1px solid #e8ecf0;background:white;margin-top:40px}
+@media(max-width:600px){header{padding:32px 20px}header h1{font-size:26px}.container{padding:20px 16px 60px}.section-body{padding:20px}.status-grid{grid-template-columns:1fr}.toc{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">April 2026 · Plix AI</div>
+<h1>Capchase for Salesforce</h1>
+<p>A complete guide to installing, activating, and using the Capchase Pay Salesforce integration.</p>
+</header>
+<div class="toc">
+<a href="#overview">Overview</a>
+<a href="#highlights">Highlights</a>
+<a href="#installation">Installation</a>
+<a href="#activation">Activation</a>
+<a href="#usage">Basic Usage</a>
+</div>
+<div class="container">
+
+<div class="section" id="overview">
+<div class="section-header"><div class="section-icon icon-blue">📋</div><div><h2>Overview</h2><p>What this integration does and who it's for</p></div></div>
+<div class="section-body"><p>The Salesforce app for Capchase Pay allows users to <strong>fund orders directly from Salesforce</strong>, making it easier for account executives to use. This way they do not need to learn to use a new tool (the Vendor Hub), and instead can focus their efforts on the software they know best: their CRM, Salesforce.</p></div>
+</div>
+
+<div class="section" id="highlights">
+<div class="section-header"><div class="section-icon icon-purple">✨</div><div><h2>Highlights of the Salesforce App</h2><p>Key capabilities available to vendors</p></div></div>
+<div class="section-body">
+<ul>
+<li>Vendors can use the Salesforce app to <strong>run credit checks for Buyers</strong> directly on their Salesforce instance.</li>
+<li>Vendors can use the Salesforce app to <strong>create Payment Links</strong> to share with their Buyers and get orders financed.</li>
+<li>Vendors can use the Salesforce app to <strong>check the status</strong> of their Capchase Pay order.</li>
+</ul>
+</div>
+</div>
+
+<div class="section" id="installation">
+<div class="section-header"><div class="section-icon icon-green">⚙️</div><div><h2>Installation</h2><p>How to install the Capchase Pay App in your Salesforce org</p></div></div>
+<div class="section-body">
+<p>You will need to install the Capchase Pay App inside their Salesforce organization. Here is a step-by-step guide to achieve this.</p>
+<div class="step"><div class="step-num">1</div><div class="step-content"><p><strong>Install via internal link shared by your account manager.</strong></p><p>Version 1.43:</p><div class="code-block">https://login.salesforce.com/packaging/installPackage.apexp?p0=04tKe000000IOdOIAW</div><p>It will redirect to an installation page.</p></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><p><strong>Choose who can access the app.</strong> Install for <strong>All Users</strong> or <strong>Specific Profiles</strong>. A Permission Set will be configured later to control who can use the integration.</p></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><p><strong>Acknowledge and grant permissions.</strong> Mark the checkbox "I acknowledge that I'm installing…" and grant Capchase the required permissions to communicate with our systems.</p></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><p><strong>Wait for installation to complete.</strong> If successful, you'll see a confirmation message. Contact Tech if there are any issues. After this step, Capchase will provide a special set of tokens to activate the application.</p></div></div>
+</div>
+</div>
+
+<div class="section" id="activation">
+<div class="section-header"><div class="section-icon icon-orange">🔑</div><div><h2>Activation</h2><p>Configure and connect the Capchase LWC component</p></div></div>
+<div class="section-body">
+
+<h3>A — Set Up the Lightning Web Component</h3>
+<p>After installing the package, add the Capchase LWC component to the Opportunity object.</p>
+<div class="step"><div class="step-num">1</div><div class="step-content"><p>Go to the <strong>Opportunity object</strong> and click the Setup icon (top right corner) → <strong>Edit Page</strong>.</p></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><p>Search for the <code>CapchaseLWC</code> component on the left bar and <strong>drag it</strong> to the desired location. No other fields are required on this step.</p></div></div>
+
+<h3>B — Configure the Application</h3>
+<p>Navigate to: <span class="path">App Searcher → Salesforce → Configuration</span></p>
+<p><strong>Environment</strong></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+<span class="tag tag-prod">Production</span> <span style="font-size:14px">For the final installation</span>&nbsp;&nbsp;
+<span class="tag tag-sandbox">Sandbox</span> <span style="font-size:14px">If you want to test in a Salesforce sandbox</span>
+</div>
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><span>Credentials are different for each environment. Let your account manager know if you want to test in Sandbox so they can provide a separate set of credentials.</span></div>
+<p><strong>Functionality</strong> — choose the mode that matches your use case:</p>
+<div class="option-grid">
+<div class="option-card"><strong>Disabled Payment Link Creation</strong><p>Users can only submit buyers for approval.</p></div>
+<div class="option-card"><strong>Enabled Payment Link Creation</strong><p>Users can submit buyers for approval and create orders.</p></div>
+<div class="option-card"><strong>Reseller Based</strong><p>Submit buyers for approval and associate them with a reseller network.</p></div>
+<div class="option-card"><strong>Reseller Based AI</strong><p>Same as Reseller Based, plus create orders based on the reseller quote.</p></div>
+</div>
+<div class="callout callout-info"><span class="callout-icon">🔒</span><div><strong>ClientId and ClientSecret are your "password."</strong> They will be provided by your account manager. Once credentials are introduced, you will see a confirmation banner. They won't be visible after entry — this is only a safety measure.</div></div>
+
+<h3>C — Connect to Capchase</h3>
+<p>This section creates an integration with Capchase's systems, which has two purposes:</p>
+<ul>
+<li><strong>Push back any data modifications</strong> (e.g., Qualification status). Data might be stale up to 6 hours.</li>
+<li><strong>Enable the Automatic Qualification feature.</strong></li>
+</ul>
+<p>After clicking the button, you will see a screen to grant access. If everything goes well, you'll see a success message. As the message says: close the tab, go back to the Salesforce tab, and reload it.</p>
+
+<h3>D — Buyer Data Configuration</h3>
+<p>Configure where customer data comes from so you don't need to re-enter data already in the CRM. For each buyer field:</p>
+<ul>
+<li><strong>Do not prefill:</strong> Use this if you do not have this information anywhere in your organization.</li>
+<li><strong>Prefill from field:</strong> Take the value from an existing Salesforce field (path from the Opportunity object). Examples:
+<ul style="margin-top:8px">
+<li><code>Opportunity.Name</code> — Company name from the Opportunity Name field</li>
+<li><code>Opportunity.Account.Name</code> — From the associated Account's Name field</li>
+<li><code>Opportunity.Account.Capchase_Buyer_Name__c</code> — From a custom field on Account</li>
+</ul>
+</li>
+<li><strong>Prefill from constant</strong> (Currency field only): all objects will be prefilled with the selected value.</li>
+</ul>
+
+<h3>E — Automatic Buyer Qualification</h3>
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div><strong>Caveats:</strong><ul style="margin-top:6px"><li>The feature won't work if the Connect to Capchase flow has not been completed.</li><li>This section will be disabled unless the required fields have a prefill field/constant. All fields are required except the Additional address information one.</li></ul></div></div>
+<p><strong>How it works:</strong></p>
+<ul>
+<li><strong>Automatic Qualification Off:</strong> The feature is disabled.</li>
+<li><strong>Qualify if probability greater than or equal to:</strong> Allows you to choose a threshold. If enabled, every 24 hours we will get the 25 Opportunities that have been modified last (and only if modified in the last 7 days), create them in our system, run the qualification, and push them back to Salesforce.</li>
+</ul>
+<p>In addition, you'll need to select the countries you want to run the Automatic KYB for.</p>
+
+<h3>F — Grant the Permission Set</h3>
+<p>Grant access to the users who are allowed to use the product by assigning the <strong>Capchase Pay User</strong> Permission Set:</p>
+<div class="path">Setup → Permission Sets → Capchase Pay User → Manage Assignments → Add Assignment → Include the desired users</div>
+
+</div>
+</div>
+
+<div class="section" id="usage">
+<div class="section-header"><div class="section-icon icon-teal">🚀</div><div><h2>Basic Usage</h2><p>Day-to-day guide for Pay for Salesforce users</p></div></div>
+<div class="section-body">
+<p>As a Pay for Salesforce user, you'll need to complete two missions in order to successfully fund an order:</p>
+<ol>
+<li><strong>Get your customer approved</strong> — Your prospect needs to go through a KYB approval process based on easy-to-access company data.</li>
+<li><strong>Create and send a Payment Link</strong> — Once your customer is approved for financing, you can create a Payment Link based on the contract value and duration.</li>
+</ol>
+
+<h3>Approving Buyers</h3>
+<p>Getting your customer approved is pretty easy! Customers live in the <strong>Company object</strong>. In your Opportunity objects, you'll now see a Capchase Pay card for every entity. The Capchase Card will guide you through the steps necessary to validate your buyer.</p>
+<div class="step"><div class="step-num">1</div><div class="step-content"><p>Click <strong>Start customer approval</strong> in the Capchase Card.</p></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><p>You'll see a form to qualify the customer. We use the <strong>Legal name</strong> to identify your customer. You can input this data directly into the modal.</p></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><p>Once you have completed all the fields, click <strong>Qualify customer for Pay</strong> and request qualification.</p></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><p>After a few minutes, you should see the status of the Company change:</p>
+<div class="status-grid">
+<div class="status-card status-approved"><strong>✅ Approved</strong><p>Ready to create a payment link for this customer.</p></div>
+<div class="status-card status-pending"><strong>⏳ Pending</strong><p>The approval process is taking longer than expected. We'll be in touch to get this sorted.</p></div>
+<div class="status-card status-rejected"><strong>❌ Rejected</strong><p>We cannot offer funding — typically due to identification issues or suspicious activity.</p></div>
+</div>
+</div></div>
+<div class="callout callout-info"><span class="callout-icon">💬</span><span>Remember that you can always get in touch with your account manager if you encounter any issues.</span></div>
+
+<h3>Creating a Payment Link</h3>
+<p>Once a customer is approved, you can create a payment link directly from Salesforce. Payment links are attached to <strong>Orders</strong>.</p>
+<div class="step"><div class="step-num">1</div><div class="step-content"><p>From any Opportunity with an approved customer, click <strong>Create Payment Link</strong> in the Capchase card.</p></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><p>Complete the first configuration screen to set <strong>basic subscription data</strong>.</p></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><p>Complete the second screen to set up the <strong>payment schedule</strong>. You can review the Payment Schedule directly on Salesforce before creating the link.</p></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><p>Once created, <strong>copy the Payment Link</strong> or send it directly to your customer. It will also appear on your Salesforce Card.</p></div></div>
+
+<h3>Other Actions</h3>
+<div class="option-grid">
+<div class="option-card"><strong>Archive</strong><p>Allows you to archive any payment links that won't be used. This is useful if you need to create a completely new link for the same order. It will invalidate the archived link. Can be performed on any non-active (not yet funded) order.</p></div>
+<div class="option-card"><strong>Manage Payment Link</strong><p>Opens a menu with options for Payment Links — currently allows you to copy or re-send the link to your Buyer. Can be performed on any non-active (not yet funded) order.</p></div>
+</div>
+
+</div>
+</div>
+
+</div>
+<footer>Capchase for Salesforce Installation Guide · April 2026 · Plix AI</footer>
+</body>
+</html>
